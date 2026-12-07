@@ -200,6 +200,35 @@ export function linkedList () {
         throw new RangeError
     }
 
+    function removeDup () {
+        const occur = new Map()
+
+        let curr = head
+        
+        while(curr !== null) {
+            // setting frequency of items
+            let exist = occur.get(curr.value)
+            exist ? occur.set(curr.value, ++exist) : occur.set(curr.value, 1)
+
+            curr = curr.nextNode
+        }
+
+        let index = 0
+        let curr2 = head 
+
+        while(curr2 !== null) {
+            let item = occur.get(curr2.value)
+            if (item > 1) {
+                removeAt(index)
+                occur.set(curr2.value, item <= 0 ? 0 : --item)
+            }
+
+            curr2 = curr2.nextNode
+            index++
+        }
+
+    }
+
     return {
         append,
         prepend,
@@ -212,6 +241,7 @@ export function linkedList () {
         pop,
         toString,
         insertAt,
-        removeAt,
+        removeAt, 
+        removeDup
     }
 }
