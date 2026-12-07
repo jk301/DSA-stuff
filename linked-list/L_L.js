@@ -269,6 +269,113 @@ export function linkedList () {
         // return curr.value
     }
 
+    function partitionAt (val) {
+
+        let lessHead = null, lessTail = null 
+        let equalHead = null, equalTail = null 
+        let moreHead = null
+
+        let curr = head 
+
+        while (curr !== null) {
+            if (curr.value < val) {
+                if (!lessHead) {
+                    lessHead = lessTail = appendToHead(curr.value, lessHead)    
+                } else {
+                    lessTail = appendToHead(curr.value, lessHead)
+                } 
+                curr = curr.nextNode
+            } else if (curr.value === val) {
+                if (!equalHead) {
+                    equalHead = equalTail = appendToHead(curr.value, equalHead)    
+                } else {
+                    equalTail = appendToHead(curr.value, equalHead)
+                }
+                curr = curr.nextNode
+            } else {
+                if (!moreHead) {
+                    moreHead = appendToHead(curr.value, moreHead)
+                } else {
+                    appendToHead(curr.value, moreHead)
+                }
+                curr = curr.nextNode
+            }
+        }
+
+        const finalPart = connHead(lessHead, lessTail, equalHead, equalTail, moreHead)
+        
+        console.log(toString(finalPart))
+
+        function connHead(h1, t1, h2, t2, h3) {
+            let mergedHead = null;
+            let mergedTail = null;
+
+            if (h1) {
+                mergedHead = h1;
+                mergedTail = t1;
+            }
+
+            if (h2) {
+                if (!mergedHead) {
+                    mergedHead = h2;
+                } else {
+                    mergedTail.nextNode = h2;
+                }
+                mergedTail = t2;
+            }
+
+            if (h3) {
+                if (!mergedHead) {
+                    mergedHead = h3;
+                } else {
+                    mergedTail.nextNode = h3;
+                }
+            }
+
+            return mergedHead;
+        }
+
+
+        // Its not needed (bcs we have the tail) but its here for convenience sake (copied from up above) 
+        function appendToHead (value, h) {
+            const newNode = Node(value)
+            // assign to head if it is the first one
+            if (!h) {
+                h = newNode
+                return h
+            }
+            // assigning nextNode value
+            let curr = h
+            while(curr.nextNode !== null) {
+                curr = curr.nextNode
+            }
+            
+            // after it has found the last node
+            // the new nod is assigned to the nextNode of it
+            curr.nextNode = newNode
+
+            return newNode
+        }
+
+
+
+        function toString(head) {
+            if (!head) {
+                return ""
+            }
+
+            let curr = head
+            let str = ""
+            while (curr !== null) {
+                str += `( ${curr.value} ) -> `
+                curr = curr.nextNode
+            }
+            str += `null`
+            return str
+        }
+        
+    }
+
     return {
         append,
         prepend,
@@ -283,6 +390,7 @@ export function linkedList () {
         insertAt,
         removeAt, 
         removeDup, 
-        kthToLast
+        kthToLast, 
+        partitionAt
     }
 }
