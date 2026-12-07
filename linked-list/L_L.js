@@ -200,6 +200,8 @@ export function linkedList () {
         throw new RangeError
     }
 
+    // BOOK CHALLENGES
+
     function removeDup () {
         const occur = new Map()
 
@@ -229,6 +231,44 @@ export function linkedList () {
 
     }
 
+    function kthToLast (num) {
+        // Two pointer sol
+        let fast = head
+        let kth = head
+
+        // Sets up a gap of num from head to fast node 
+        while (num-- > 0) {
+            if (fast === null) return -1
+            fast = fast.nextNode
+        }
+
+        while (fast !== null) {
+            fast = fast.nextNode
+            kth = kth.nextNode
+        }
+
+        return kth.value
+
+        // Naive
+
+        // To know the size
+        // let curr = head
+        // let size = 0
+        // while (curr !== null) {
+        //     ++size
+        //     curr = curr.nextNode
+        // }
+
+        // if (num > size) return -1
+
+        // curr = head    
+        // for (let i = 0; i < size - num; i++) {
+        //     curr = curr.nextNode
+        // }
+
+        // return curr.value
+    }
+
     return {
         append,
         prepend,
@@ -242,6 +282,7 @@ export function linkedList () {
         toString,
         insertAt,
         removeAt, 
-        removeDup
+        removeDup, 
+        kthToLast
     }
 }
