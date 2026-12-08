@@ -200,8 +200,78 @@ export function linkedList () {
         throw new RangeError
     }
 
+
+
     // BOOK CHALLENGES
 
+
+    // some repeated functions
+
+     function _appendToHead (value, h) {
+            const newNode = Node(value)
+            // assign to head if it is the first one
+            if (!h) {
+                h = newNode
+                return h
+            }
+            // assigning nextNode value
+            let curr = h
+            while(curr.nextNode !== null) {
+                curr = curr.nextNode
+            }
+            
+            // after it has found the last node
+            // the new nod is assigned to the nextNode of it
+            curr.nextNode = newNode
+
+            return newNode
+        }
+
+    function _toString(head) {
+        if (!head) {
+            return ""
+        }
+
+        let curr = head
+        let str = ""
+        while (curr !== null) {
+            str += `( ${curr.value} ) -> `
+            curr = curr.nextNode
+        }
+        str += `null`
+        return str
+    }
+
+    function _connHead(h1, t1, h2, t2, h3) {
+        let mergedHead = null;
+        let mergedTail = null;
+
+        if (h1) {
+            mergedHead = h1;
+            mergedTail = t1;
+        }
+
+        if (h2) {
+            if (!mergedHead) {
+                mergedHead = h2;
+            } else {
+                mergedTail.nextNode = h2;
+            }
+            mergedTail = t2;
+        }
+
+        if (h3) {
+            if (!mergedHead) {
+                mergedHead = h3;
+            } else {
+                mergedTail.nextNode = h3;
+            }
+        }
+
+        return mergedHead;
+    }
+
+    // 2.1
     function removeDup () {
         const occur = new Map()
 
@@ -231,6 +301,7 @@ export function linkedList () {
 
     }
 
+    // 2.2
     function kthToLast (num) {
         // Two pointer sol
         let fast = head
@@ -269,6 +340,7 @@ export function linkedList () {
         // return curr.value
     }
 
+    // 2.4
     function partitionAt (val) {
 
         let lessHead = null, lessTail = null 
@@ -280,100 +352,101 @@ export function linkedList () {
         while (curr !== null) {
             if (curr.value < val) {
                 if (!lessHead) {
-                    lessHead = lessTail = appendToHead(curr.value, lessHead)    
+                    lessHead = lessTail = _appendToHead(curr.value, lessHead)    
                 } else {
-                    lessTail = appendToHead(curr.value, lessHead)
+                    lessTail = _appendToHead(curr.value, lessHead)
                 } 
                 curr = curr.nextNode
             } else if (curr.value === val) {
                 if (!equalHead) {
-                    equalHead = equalTail = appendToHead(curr.value, equalHead)    
+                    equalHead = equalTail = _appendToHead(curr.value, equalHead)    
                 } else {
-                    equalTail = appendToHead(curr.value, equalHead)
+                    equalTail = _appendToHead(curr.value, equalHead)
                 }
                 curr = curr.nextNode
             } else {
                 if (!moreHead) {
-                    moreHead = appendToHead(curr.value, moreHead)
+                    moreHead = _appendToHead(curr.value, moreHead)
                 } else {
-                    appendToHead(curr.value, moreHead)
+                    _appendToHead(curr.value, moreHead)
                 }
                 curr = curr.nextNode
             }
         }
 
-        const finalPart = connHead(lessHead, lessTail, equalHead, equalTail, moreHead)
+        const finalPart = _connHead(lessHead, lessTail, equalHead, equalTail, moreHead)
         
         console.log(toString(finalPart))
-
-        function connHead(h1, t1, h2, t2, h3) {
-            let mergedHead = null;
-            let mergedTail = null;
-
-            if (h1) {
-                mergedHead = h1;
-                mergedTail = t1;
-            }
-
-            if (h2) {
-                if (!mergedHead) {
-                    mergedHead = h2;
-                } else {
-                    mergedTail.nextNode = h2;
-                }
-                mergedTail = t2;
-            }
-
-            if (h3) {
-                if (!mergedHead) {
-                    mergedHead = h3;
-                } else {
-                    mergedTail.nextNode = h3;
-                }
-            }
-
-            return mergedHead;
-        }
-
-
-        // Its not needed (bcs we have the tail) but its here for convenience sake (copied from up above) 
-        function appendToHead (value, h) {
-            const newNode = Node(value)
-            // assign to head if it is the first one
-            if (!h) {
-                h = newNode
-                return h
-            }
-            // assigning nextNode value
-            let curr = h
-            while(curr.nextNode !== null) {
-                curr = curr.nextNode
-            }
-            
-            // after it has found the last node
-            // the new nod is assigned to the nextNode of it
-            curr.nextNode = newNode
-
-            return newNode
-        }
-
-
-
-        function toString(head) {
-            if (!head) {
-                return ""
-            }
-
-            let curr = head
-            let str = ""
-            while (curr !== null) {
-                str += `( ${curr.value} ) -> `
-                curr = curr.nextNode
-            }
-            str += `null`
-            return str
-        }
         
+    }
+
+    // 2.5
+    function sumLists () {
+        // 2 lists driver 
+
+        let head1 = null 
+        let head2 = null
+
+        const first = [7, 1, 6] 
+        const sec = [5, 9, 2] 
+
+        for (let i = 0; i < first.length; i++) {
+            if (head1 === null) {
+                head1 = _appendToHead(first[i], head1)
+            } else {
+                _appendToHead(first[i], head1)
+            }
+        }
+
+        for (let i = 0; i < sec.length; i++) {
+            if (head2 === null) {
+                head2 = _appendToHead(sec[i], head2)
+            } else {
+                _appendToHead(sec[i], head2)
+            }
+        }
+
+        console.log(_toString(head1))
+        console.log(_toString(head2))
+
+        // sol time
+
+        // This is naive
+        // i think better one would be to just calculate on the go using parallel pointers (we'll see)
+        const arr1 = []
+        const arr2 = [] 
+
+        let curr = head1 
+        while (curr !== null) {
+            arr1.push(`${curr.value}`)
+            curr = curr.nextNode
+        }
+        curr = head2
+        while (curr !== null) {
+            arr2.push(`${curr.value}`)
+            curr = curr.nextNode
+        }
+        const num1 = Number(arr1.reverse().join(''))
+        const num2 = Number(arr2.reverse().join(''))
+
+        const finalnum = num1 + num2
+
+        const finalArr = String(finalnum).split('').reverse()
+
+        // adding is done
+        // now adding this into a new list and return / show it
+
+        let finalHead = null 
+
+        for (let i = 0; i < finalArr.length; i++) {
+            if (finalHead === null) {
+                finalHead = _appendToHead(finalArr[i], finalHead)
+            } else {
+                _appendToHead(finalArr[i], finalHead)
+            }
+        }
+
+        console.log(_toString(finalHead))
     }
 
     return {
@@ -391,6 +464,7 @@ export function linkedList () {
         removeAt, 
         removeDup, 
         kthToLast, 
-        partitionAt
+        partitionAt, 
+        sumLists
     }
 }

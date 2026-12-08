@@ -16,4 +16,6 @@ console.log(LL.toString())
 
 // console.log(LL.kthToLast(2))
 
-LL.partitionAt(5)
+// LL.partitionAt(5)
+
+LL.sumLists()
