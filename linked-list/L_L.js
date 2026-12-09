@@ -510,17 +510,18 @@ export function linkedList () {
         // console.log(_toString(head2))
         // console.log(_toString(interHead))
 
-        // sol (naive prob)
+        // sol (hash)
 
+        const firstMap = new Map()
         let curr = head1 
-        while (head1 !== null) {
-            // nested loop for each list - 1's items O(n * m c)
-            let curr2 = head2 
-            while (curr2 !== null) {
-                if (curr === curr2) return {Node: curr}
-                curr2 = curr2.nextNode
-            }
+        while (curr !== null) {
+            firstMap.set(curr, true)
+            curr = curr.nextNode
+        }
 
+        curr = head2
+        while (curr !== null) {
+            if (firstMap.get(curr)) return curr
             curr = curr.nextNode
         }
 

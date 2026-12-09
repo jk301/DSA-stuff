@@ -31,6 +31,6 @@ const LL = linkedList()
 
 // console.log(LL.isPalin())
 
-// console.log(LL.doesIntersect())
+console.log(LL.doesIntersect())
 
-console.log(LL.isLooped())
+// console.log(LL.isLooped())
