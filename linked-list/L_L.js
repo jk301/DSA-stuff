@@ -514,7 +514,7 @@ export function linkedList () {
 
         let curr = head1 
         while (head1 !== null) {
-            // nested loop for each list - 1's items O(n * m)
+            // nested loop for each list - 1's items O(n * m c)
             let curr2 = head2 
             while (curr2 !== null) {
                 if (curr === curr2) return {Node: curr}
@@ -525,6 +525,49 @@ export function linkedList () {
         }
 
         return false
+    }
+
+    // 2.8
+    function isLooped () {
+
+        // Setting up a circular linked list
+        let cHead = null 
+        if (cHead === null) {
+            cHead = _appendToHead("a", cHead)
+        }
+        _appendToHead("b", cHead)
+        const cirRef = _appendToHead("c", cHead)
+        _appendToHead("d", cHead)
+        const lastNode = _appendToHead("e", cHead)
+        lastNode.nextNode = cirRef
+
+        // Setting up a normal list
+
+        const normal = [1, 2, 2, 4, 5, 6]
+        let norHead = null
+
+        for (let num of normal) {
+            if (norHead === null) {
+                norHead = _appendToHead(num, norHead)
+            } else {
+                _appendToHead(num, norHead)
+            }
+        }
+
+        // sol (naive) 
+        const listMap = new Map()
+
+        let curr = cHead
+        while (curr !== null) {
+            if (listMap.get(curr)) {
+                return {node: curr}
+            }
+            listMap.set(curr, true)
+            curr = curr.nextNode
+        }
+
+        return false
+
     }
 
 
@@ -546,6 +589,7 @@ export function linkedList () {
         partitionAt, 
         sumLists, 
         isPalin, 
-        doesIntersect
+        doesIntersect, 
+        isLooped
     }
 }
