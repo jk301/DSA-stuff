@@ -465,6 +465,68 @@ export function linkedList () {
         return true
     }
 
+    // 2.7 
+    function doesIntersect () {
+        // 2 lists driver (intersect at 8, 5)
+       let head1 = null, tail1 = null
+       let head2 = null, tail2 = null
+       let interHead = null 
+
+        const first = [4, 1] 
+        const sec = [5, 6, 1] 
+        const interArr = [8, 5]
+
+        // intersect list
+
+        for (let i = 0; i < interArr.length; i++) {
+            if (interHead === null) {
+                interHead = _appendToHead(interArr[i], interHead)
+            } else {
+                _appendToHead(interArr[i], interHead)
+            }
+        }
+
+        for (let i = 0; i < first.length; i++) {
+            if (head1 === null) {
+                head1 = tail1 =  _appendToHead(first[i], head1)
+            } else {
+                tail1 = _appendToHead(first[i], head1)
+            }
+        }
+
+        for (let i = 0; i < sec.length; i++) {
+            if (head2 === null) {
+                head2 = tail2 = _appendToHead(sec[i], head2)
+            } else {
+                tail2 = _appendToHead(sec[i], head2)
+            }
+        }
+
+        // Attach third list to both tails (same ref)
+        tail1.nextNode = interHead
+        tail2.nextNode = interHead
+
+        // console.log(_toString(head1))
+        // console.log(_toString(head2))
+        // console.log(_toString(interHead))
+
+        // sol (naive prob)
+
+        let curr = head1 
+        while (head1 !== null) {
+            // nested loop for each list - 1's items O(n * m)
+            let curr2 = head2 
+            while (curr2 !== null) {
+                if (curr === curr2) return {Node: curr}
+                curr2 = curr2.nextNode
+            }
+
+            curr = curr.nextNode
+        }
+
+        return false
+    }
+
 
     return {
         append,
@@ -483,6 +545,7 @@ export function linkedList () {
         kthToLast, 
         partitionAt, 
         sumLists, 
-        isPalin
+        isPalin, 
+        doesIntersect
     }
 }

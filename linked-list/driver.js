@@ -11,15 +11,15 @@ const LL = linkedList()
 // LL.append(1)
 
 // palindrome check
-LL.append('r')
-LL.append('a')
-LL.append('c')
-LL.append('e')
-LL.append('c')
-LL.append('a')
-LL.append('r')
+// LL.append('r')
+// LL.append('a')
+// LL.append('c')
+// LL.append('e')
+// LL.append('c')
+// LL.append('a')
+// LL.append('r')
 
-console.log(LL.toString())
+// console.log(LL.toString())
 // LL.removeDup()
 // console.log(LL.toString())
 
@@ -29,4 +29,6 @@ console.log(LL.toString())
 
 // LL.sumLists()
 
-console.log(LL.isPalin())
+// console.log(LL.isPalin())
+
+console.log(LL.doesIntersect())
