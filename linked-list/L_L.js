@@ -449,6 +449,23 @@ export function linkedList () {
         console.log(_toString(finalHead))
     }
 
+    // 2.6 
+    function isPalin () {
+        const palArr = new Array()
+
+        // All items is in Array
+        let curr = head
+        while (curr !== null) {
+            palArr.push(curr.value)
+            curr = curr.nextNode
+        }
+
+        if (palArr.join('') !== palArr.reverse().join('')) return false
+
+        return true
+    }
+
+
     return {
         append,
         prepend,
@@ -465,6 +482,7 @@ export function linkedList () {
         removeDup, 
         kthToLast, 
         partitionAt, 
-        sumLists
+        sumLists, 
+        isPalin
     }
 }
