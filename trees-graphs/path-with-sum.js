@@ -31,7 +31,7 @@ function Tree (array) {
 
 
     // This uses a helper function 
-    function pathSumValue (value) {
+    function oldPathSumValue (value) {
         // where all the paths will be stored
         const main = new Array()
 
@@ -92,6 +92,50 @@ function Tree (array) {
     }
 
 
+    // same idea as above but now the path is kept as a part of recursion
+    function pathSumValue (node = root, target) {
+        if (!node) return 
+
+        // all the valid paths will be pushed here
+        const results = [] 
+
+        // same pre-order but proper cleanup (removing parent nodes after their child returns)
+        // also the sum is passed on through
+        function dfsPathCheck (node, sum, path) {
+            // pre-order
+            if (!node) return 
+
+            sum += node.value
+            path.push(node.value)
+
+            if (sum === target) {
+                results.push([...path])
+            }
+
+            dfsPathCheck(node.left, sum, path)
+            dfsPathCheck(node.right, sum, path) 
+
+            // cleaning up after both children return
+            path.pop()
+        }
+
+
+        // BFS through the tree
+        const queue = [node]
+        while (queue.length !== 0) {
+            const curr = queue.shift()
+
+            // on every node of the tree we check
+            dfsPathCheck(curr, 0, [])
+
+            if (curr.left) queue.push(curr.left)
+            if (curr.right) queue.push(curr.right)
+        }
+
+        return results.length > 0 ? results : null
+    }
+
+
     // Picked this up from the web (visualizes the tree, which is nice)
     function printTree (node = root, prefix = '', isLeft = true) {
         if (node === null || node === undefined) {
@@ -105,7 +149,8 @@ function Tree (array) {
 
     return {
         printTree, 
-        pathSumValue
+        pathSumValue, 
+        root
     }
 }
 
@@ -116,4 +161,5 @@ const tree = Tree(arr)
 
 tree.printTree()
 
-console.log(tree.pathSumValue(9))
+// no need to provide tree (defaults to its inner root)
+console.log(tree.pathSumValue(undefined, 10)) 
